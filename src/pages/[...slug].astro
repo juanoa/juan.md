@@ -53,10 +53,6 @@ const { entry, translations } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<MdxPage
-  title={entry.data.title}
-  entryId={entry.id}
-  translations={translations}
->
+<MdxPage entry={entry} translations={translations}>
   <Content />
 </MdxPage>

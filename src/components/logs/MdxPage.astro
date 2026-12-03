@@ -10,17 +10,26 @@ import {
 } from "@/lib/logs";
 
 interface Props {
-  title: string;
-  entryId: string;
+  entry: CollectionEntry<"logs">;
   translations?: CollectionEntry<"logs">[];
 }
 
-const { title, entryId, translations = [] } = Astro.props;
-const locale = getLogLocale(entryId);
-const alternateLinks = getAlternateLogLinks(entryId, translations);
+const { entry, translations = [] } = Astro.props;
+const { title, coverImage } = entry.data;
+const locale = getLogLocale(entry);
+const alternateLinks = getAlternateLogLinks(entry, translations);
 ---
 
 <BaseLayout pageTitle={title} htmlLang={locale}>
+  {
+    coverImage && (
+      <meta
+        slot="head"
+        property="og:image"
+        content={new URL(coverImage, Astro.site).toString()}
+      />
+    )
+  }
   {
     alternateLinks.map(({ locale: alternateLocale, href }) => (
       <link
@@ -38,7 +47,7 @@ const alternateLinks = getAlternateLogLinks(entryId, translations);
     {
       translations.map((translation) => (
         <a href={getLogHref(translation.id)}>
-          {getTranslationCta(getLogLocale(translation.id))}
+          {getTranslationCta(getLogLocale(translation))}
         </a>
       ))
     }

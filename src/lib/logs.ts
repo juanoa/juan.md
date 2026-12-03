@@ -21,10 +21,10 @@ export async function getListedLogs() {
   );
 }
 
-export function getLogLocale(id: string) {
+export function getLogLocale({ id, data }: CollectionEntry<"logs">) {
   const [maybeLocale] = id.split("/");
 
-  return id.includes("/") ? maybeLocale : DEFAULT_LOG_LOCALE;
+  return data.locale ?? (id.includes("/") ? maybeLocale : DEFAULT_LOG_LOCALE);
 }
 
 export function getLogHref(id: string) {
@@ -39,18 +39,15 @@ export function getTranslationCta(locale: string) {
 }
 
 export function getAlternateLogLinks(
-  entryId: string,
+  entry: CollectionEntry<"logs">,
   translations: CollectionEntry<"logs">[],
 ) {
   const alternateLinks = new Map<string, string>();
 
-  alternateLinks.set(getLogLocale(entryId), getLogHref(entryId));
+  alternateLinks.set(getLogLocale(entry), getLogHref(entry.id));
 
   for (const translation of translations) {
-    alternateLinks.set(
-      getLogLocale(translation.id),
-      getLogHref(translation.id),
-    );
+    alternateLinks.set(getLogLocale(translation), getLogHref(translation.id));
   }
 
   return Array.from(alternateLinks, ([locale, href]) => ({ locale, href }));

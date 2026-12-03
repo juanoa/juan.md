@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
   const articles = logs
     .map(
       (entry) =>
-        `- [${entry.data.title}](${absoluteUrl(getLogHref(entry.id))}): ${entry.data.description} (Language: ${getLogLocale(entry.id)}).`,
+        `- [${entry.data.title}](${absoluteUrl(getLogHref(entry.id))}): ${entry.data.description} (Language: ${getLogLocale(entry)}).`,
     )
     .join("\n");
 

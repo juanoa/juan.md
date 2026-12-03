@@ -11,6 +11,8 @@ const logs = defineCollection({
     title: z.string(),
     description: z.string(),
     createdAt: z.coerce.date(),
+    locale: z.enum(["en", "es"]).optional(),
+    coverImage: z.string().optional(),
     translations: z
       .object({
         en: z.string().optional(),
