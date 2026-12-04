@@ -445,6 +445,14 @@ export default function FloatingChat() {
             type="submit"
             disabled={!ready || pending || !draft.trim()}
             aria-label="Send message"
+            onPointerDown={(event) => {
+              // Keep the keyboard open when the focused composer submits by tap.
+              if (
+                event.button === 0 &&
+                document.activeElement === inputRef.current
+              )
+                event.preventDefault();
+            }}
             className="bg-primary text-primary-foreground focus-visible:outline-ring flex size-9 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-30"
           >
             <ArrowUp className="size-4" />
