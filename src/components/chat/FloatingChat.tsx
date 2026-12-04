@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { ArrowUp, ChevronDown, MessageCircle, RotateCcw } from "lucide-react";
@@ -9,6 +9,7 @@ import {
   type ChatMessage,
 } from "@/lib/chat/shared";
 import { readChatStream } from "@/lib/chat/stream";
+import { getChatViewport } from "@/lib/chat/viewport";
 
 const STORAGE_KEY = "juan.md:chat:v1";
 interface Conversation {
@@ -77,7 +78,9 @@ export default function FloatingChat() {
   const [pending, setPending] = useState(false);
   const [streamingText, setStreamingText] = useState("");
   const [error, setError] = useState("");
-  const [viewport, setViewport] = useState({ bottom: 0, height: 0 });
+  const [viewport, setViewport] = useState(() =>
+    getChatViewport(0, null, false),
+  );
   const inputRef = useRef<HTMLInputElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
   const followLatestRef = useRef(true);
@@ -94,23 +97,31 @@ export default function FloatingChat() {
     setConversation(restoreConversation());
     setReady(true);
     const visualViewport = window.visualViewport;
+    const input = inputRef.current;
+    const isIOS =
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const updateViewport = () =>
-      setViewport({
-        bottom: Math.max(
-          0,
-          window.innerHeight -
-            (visualViewport?.height ?? window.innerHeight) -
-            (visualViewport?.offsetTop ?? 0),
+      setViewport(
+        getChatViewport(
+          window.innerHeight,
+          visualViewport,
+          isIOS && document.activeElement === input,
         ),
-        height: visualViewport?.height ?? window.innerHeight,
-      });
+      );
     updateViewport();
+    window.addEventListener("resize", updateViewport);
     visualViewport?.addEventListener("resize", updateViewport);
     visualViewport?.addEventListener("scroll", updateViewport);
+    input?.addEventListener("focus", updateViewport);
+    input?.addEventListener("blur", updateViewport);
     return () => {
       controllerRef.current?.abort();
+      window.removeEventListener("resize", updateViewport);
       visualViewport?.removeEventListener("resize", updateViewport);
       visualViewport?.removeEventListener("scroll", updateViewport);
+      input?.removeEventListener("focus", updateViewport);
+      input?.removeEventListener("blur", updateViewport);
     };
   }, []);
 
@@ -126,7 +137,15 @@ export default function FloatingChat() {
   useEffect(() => {
     if (open && followLatestRef.current && messagesRef.current)
       messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
-  }, [messages, streamingText, pending, error, open]);
+  }, [
+    messages,
+    streamingText,
+    pending,
+    error,
+    open,
+    viewport.height,
+    viewport.bottomGap,
+  ]);
 
   function collapse() {
     inputRef.current?.focus();
@@ -204,7 +223,7 @@ export default function FloatingChat() {
       aria-label="Ask about Juan"
       className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 px-4"
       style={{
-        bottom: `max(1rem, env(safe-area-inset-bottom), ${viewport.bottom + 12}px)`,
+        bottom: `calc(${viewport.bottom}px + max(env(safe-area-inset-bottom), ${viewport.bottomGap}px))`,
       }}
     >
       <section
@@ -214,10 +233,9 @@ export default function FloatingChat() {
         )}
         style={
           viewport.height
-            ? ({
-                "--chat-height": `${viewport.height - 24}px`,
-                maxHeight: "min(34rem, var(--chat-height))",
-              } as CSSProperties)
+            ? {
+                maxHeight: `clamp(3.5rem, calc(${viewport.height}px - max(env(safe-area-inset-bottom), ${viewport.bottomGap}px) - 1rem), 34rem)`,
+              }
             : undefined
         }
         onKeyDown={(event) => {
