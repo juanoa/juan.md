@@ -322,7 +322,7 @@ export default function FloatingChat() {
                       : "pr-2"
                   }
                 >
-                  <p className="text-muted-foreground mb-1 text-[11px]">
+                  <p className="sr-only">
                     {message.role === "user" ? "You" : "Site assistant"}
                   </p>
                   <p className="leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">
