@@ -286,7 +286,7 @@ export default function FloatingChat() {
               followLatestRef.current =
                 scrollHeight - scrollTop - clientHeight < 32;
             }}
-            className="min-h-0 overflow-y-auto overscroll-contain px-4 py-4 text-sm"
+            className="scrollbar-thumb-muted-foreground/50 min-h-0 scrollbar-thin scrollbar-track-transparent overflow-y-auto overscroll-contain px-4 py-4 text-sm"
           >
             {!messages.length && (
               <div className="space-y-4 py-2">
