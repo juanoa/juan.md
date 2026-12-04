@@ -80,6 +80,7 @@ export default function FloatingChat() {
   const [error, setError] = useState("");
   const [viewport, setViewport] =
     useState<ReturnType<typeof getChatViewport>>();
+  const chatRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
   const followLatestRef = useRef(true);
@@ -148,8 +149,9 @@ export default function FloatingChat() {
   ]);
 
   function collapse() {
-    inputRef.current?.focus();
-    // Focusing the composer opens it; collapse after focus has been restored.
+    inputRef.current?.blur();
+    // Keep focus on the chat after its expanded controls become inert.
+    chatRef.current?.focus({ preventScroll: true });
     setConversation((current) => ({ ...current, open: false }));
   }
 
@@ -220,7 +222,9 @@ export default function FloatingChat() {
 
   return (
     <aside
+      ref={chatRef}
       aria-label="Ask about Juan"
+      tabIndex={-1}
       className="chat-dock pointer-events-none fixed inset-x-0 z-50 px-4"
       data-ios-keyboard={viewport?.iosKeyboard ? "" : undefined}
       style={
