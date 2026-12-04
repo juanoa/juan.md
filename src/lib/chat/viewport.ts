@@ -14,7 +14,7 @@ export function getChatViewport(
   return {
     height,
     bottom,
-    // The iOS form accessory bar can overlay the bottom of the visual viewport.
-    bottomGap: hasIOSInputFocus && keyboardOpen ? Math.max(16, 64 / scale) : 16,
+    scale,
+    iosKeyboard: hasIOSInputFocus && keyboardOpen,
   };
 }

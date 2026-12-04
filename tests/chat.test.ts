@@ -37,23 +37,27 @@ const corpus = buildCorpus([
   },
 ]);
 
-test("iOS keyboard leaves enough space for its accessory bar above the composer", () => {
+test("the chat tracks the visible viewport and detects the iOS keyboard", () => {
   const keyboardViewport = { height: 518, offsetTop: 40, scale: 1 };
   assert.deepEqual(getChatViewport(844, keyboardViewport, true), {
     height: 518,
     bottom: 286,
-    bottomGap: 64,
+    scale: 1,
+    iosKeyboard: true,
   });
-  assert.equal(getChatViewport(844, keyboardViewport, false).bottomGap, 16);
+  assert.equal(
+    getChatViewport(844, keyboardViewport, false).iosKeyboard,
+    false,
+  );
   assert.equal(
     getChatViewport(844, { height: 790, offsetTop: 0, scale: 1 }, true)
-      .bottomGap,
-    16,
+      .iosKeyboard,
+    false,
   );
   assert.equal(
     getChatViewport(844, { height: 422, offsetTop: 0, scale: 2 }, true)
-      .bottomGap,
-    16,
+      .iosKeyboard,
+    false,
   );
 });
 

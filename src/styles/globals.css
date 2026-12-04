@@ -9,6 +9,25 @@
 @custom-variant dark (&:is(.dark *));
 @plugin "@tailwindcss/typography";
 
+@utility chat-dock {
+  --chat-bottom-gap: max(env(safe-area-inset-bottom, 0px), 1rem);
+  --chat-panel-max-height: clamp(
+    3.5rem,
+    calc(var(--chat-viewport-height, 100dvh) - var(--chat-bottom-gap) - 1rem),
+    34rem
+  );
+  bottom: calc(var(--chat-viewport-bottom, 0px) + var(--chat-bottom-gap));
+
+  &[data-ios-keyboard] {
+    /* The iOS form accessory bar can overlay the visual viewport. */
+    --chat-bottom-gap: max(
+      env(safe-area-inset-bottom, 0px),
+      1rem,
+      calc(4rem / var(--chat-viewport-scale, 1))
+    );
+  }
+}
+
 @layer base {
   html {
     font-size: 16px;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { ArrowUp, ChevronDown, MessageCircle, RotateCcw } from "lucide-react";
@@ -78,9 +78,8 @@ export default function FloatingChat() {
   const [pending, setPending] = useState(false);
   const [streamingText, setStreamingText] = useState("");
   const [error, setError] = useState("");
-  const [viewport, setViewport] = useState(() =>
-    getChatViewport(0, null, false),
-  );
+  const [viewport, setViewport] =
+    useState<ReturnType<typeof getChatViewport>>();
   const inputRef = useRef<HTMLInputElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
   const followLatestRef = useRef(true);
@@ -143,8 +142,9 @@ export default function FloatingChat() {
     pending,
     error,
     open,
-    viewport.height,
-    viewport.bottomGap,
+    viewport?.height,
+    viewport?.scale,
+    viewport?.iosKeyboard,
   ]);
 
   function collapse() {
@@ -221,23 +221,22 @@ export default function FloatingChat() {
   return (
     <aside
       aria-label="Ask about Juan"
-      className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 px-4"
-      style={{
-        bottom: `calc(${viewport.bottom}px + max(env(safe-area-inset-bottom), ${viewport.bottomGap}px))`,
-      }}
+      className="chat-dock pointer-events-none fixed inset-x-0 z-50 px-4"
+      data-ios-keyboard={viewport?.iosKeyboard ? "" : undefined}
+      style={
+        viewport &&
+        ({
+          "--chat-viewport-height": `${viewport.height}px`,
+          "--chat-viewport-bottom": `${viewport.bottom}px`,
+          "--chat-viewport-scale": viewport.scale,
+        } as CSSProperties)
+      }
     >
       <section
         className={cn(
-          "border-border text-foreground pointer-events-auto mx-auto flex max-h-[min(34rem,calc(100dvh-2rem))] w-full max-w-xl flex-col overflow-hidden rounded-2xl border shadow-[0_6px_40px_-12px_rgb(0_0_0/0.22)]",
+          "border-border text-foreground pointer-events-auto mx-auto flex max-h-(--chat-panel-max-height) w-full max-w-xl flex-col overflow-hidden rounded-2xl border shadow-[0_6px_40px_-12px_rgb(0_0_0/0.22)]",
           open ? "bg-background" : "bg-background/75 backdrop-blur-xl",
         )}
-        style={
-          viewport.height
-            ? {
-                maxHeight: `clamp(3.5rem, calc(${viewport.height}px - max(env(safe-area-inset-bottom), ${viewport.bottomGap}px) - 1rem), 34rem)`,
-              }
-            : undefined
-        }
         onKeyDown={(event) => {
           if (event.key === "Escape" && open) {
             event.stopPropagation();
