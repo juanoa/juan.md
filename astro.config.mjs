@@ -18,6 +18,7 @@ export default defineConfig({
     clientPrerender: true,
   },
   adapter: vercel({
+    maxDuration: 30,
     imageService: true,
     imagesConfig: {
       sizes: [320, 480, 640, 768, 960, 1200, 1536, 2048],
