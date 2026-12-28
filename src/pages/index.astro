@@ -18,7 +18,7 @@ import { CorunaHoverCard } from "@/components/index/hover-cards/CorunaHoverCard"
 import GitHubWeeklyContributions from "@/components/index/GitHubWeeklyContributions.astro";
 import MitoTeamPhoto from "@/components/index/MitoTeamPhoto.astro";
 import HerculesTowerPhoto from "@/components/index/HerculesTowerPhoto.astro";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { ArrowUpRight } from "lucide-react";
 
 const pageTitle = "Juan Otálora";
 const recentLogs = (await getListedLogs()).slice(0, 5);
@@ -88,6 +88,27 @@ const recentLogs = (await getListedLogs()).slice(0, 5);
     <section>
       <h2>Projects</h2>
       <div class="not-prose -mx-[calc(0.75rem+1px)] mt-6">
+        <a href="https://airplanes.juan.md" class="block">
+          <Item size="sm" className="group">
+            <ItemMedia variant="image">
+              <img
+                src="/projects/juans-hangar.svg"
+                alt=""
+                width="32"
+                height="32"
+              />
+            </ItemMedia>
+            <ItemContent className="gap-0">
+              <ItemTitle>Juan's Hangar</ItemTitle>
+              <ItemDescription>
+                A 3D collection of the planes I’ve flown on
+              </ItemDescription>
+            </ItemContent>
+            <ArrowUpRight
+              className="size-4 opacity-0 transition-opacity group-hover:opacity-100"
+            />
+          </Item>
+        </a>
         <a href="https://coruna.juan.md" class="block">
           <Item size="sm" className="group">
             <ItemMedia variant="image">
@@ -105,31 +126,7 @@ const recentLogs = (await getListedLogs()).slice(0, 5);
               <ItemTitle>coruña.fyi</ItemTitle>
               <ItemDescription> A personal guide for Coruña </ItemDescription>
             </ItemContent>
-            <ArrowUpRightIcon
-              className="size-4 opacity-0 transition-opacity group-hover:opacity-100"
-            />
-          </Item>
-        </a>
-        <a href="https://sounds-of-a-bit.juan.md" class="block">
-          <Item size="sm" className="group">
-            <ItemMedia variant="image">
-              <Image
-                src="/projects/sounds-of-a-bit.webp"
-                alt="Sounds of a bit logo"
-                width={500}
-                height={500}
-                widths={[32, 64, 96]}
-                sizes="32px"
-                class="h-auto w-full"
-              />
-            </ItemMedia>
-            <ItemContent className="gap-0">
-              <ItemTitle>Sounds of a bit</ItemTitle>
-              <ItemDescription>
-                Music generated on your browser
-              </ItemDescription>
-            </ItemContent>
-            <ArrowUpRightIcon
+            <ArrowUpRight
               className="size-4 opacity-0 transition-opacity group-hover:opacity-100"
             />
           </Item>
@@ -145,7 +142,7 @@ const recentLogs = (await getListedLogs()).slice(0, 5);
                 An almanack of evergreen content for SWE
               </ItemDescription>
             </ItemContent>
-            <ArrowUpRightIcon
+            <ArrowUpRight
               className="size-4 opacity-0 transition-opacity group-hover:opacity-100"
             />
           </Item>
@@ -161,7 +158,7 @@ const recentLogs = (await getListedLogs()).slice(0, 5);
                 A search engine for English collocations
               </ItemDescription>
             </ItemContent>
-            <ArrowUpRightIcon
+            <ArrowUpRight
               className="size-4 opacity-0 transition-opacity group-hover:opacity-100"
             />
           </Item>
