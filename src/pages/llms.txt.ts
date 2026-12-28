@@ -32,7 +32,7 @@ Juan works on the engineering team at MITO and was one of the company's first en
 
 ## Projects
 
-- [Sounds of a bit](https://sounds-of-a-bit.juan.md): Music generated in your browser.
+- [Juan's Hangar](https://airplanes.juan.md): A 3D collection of the planes Juan has flown on.
 - [1.01^n](https://www.onepointzeroone.dev/): An almanack of evergreen content for software engineers.
 - [Collocations](https://collocations.juan.md): A search engine for English collocations.
 
